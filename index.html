@@ -3,15 +3,40 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="./img/favicon.svg">
     <link rel="stylesheet" href="./styles/style.css">
     <script src="./scripts.js/carousel.js" defer></script>
-    <title>Fashion Modal</title>
+    <script src="./scripts.js/bar.js" defer></script>
+    <script src="./scripts.js/usuario.js" defer></script>
+    <script src="./scripts.js/cart.js" defer></script>
+    <title>Fashion Modal | Natal e Réveillon</title>
 </head>
 <body>
     <div class="container" id="topo">
+
         <header class="header">
+            
+            <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="main-nav">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+
+            <div id="usuario" hidden>
+                <h2 class="account-panel-title">Entre na sua conta</h2>
+                <label class="account-field">
+                    <span>E-mail</span>
+                    <input type="email" autocomplete="email" placeholder="seu@email.com">
+                </label>
+                <label class="account-field">
+                    <span>Senha</span>
+                    <input type="password" autocomplete="current-password" placeholder="Digite sua senha">
+                </label>
+                <button class="login-button" type="button">Entrar</button>
+            </div>
+
             <a class="site-logo" href="./index.html">Fashion Modal</a>
-            <nav class="main-nav" aria-label="Navegação principal">
+            <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
                 <ul class="nav">
                     <li><a href="./men.html">MEN</a></li>
                     <li><a href="./women.html">WOMEN</a></li>
@@ -23,14 +48,37 @@
 
             <div class="usuary">
                 <a href="#" class="pesquisy">Acompanhar pedidos</a>
-                <a href="#" class="header-icon" aria-label="Minha conta">
+                <button class="header-icon account-toggle" type="button" aria-label="Abrir minha conta" aria-expanded="false" aria-controls="usuario">
                     <img src="./img/svg perfil.svg" alt="" class="user-image" width="24" height="24">
-                </a>
-                <a href="#" class="header-icon" aria-label="Carrinho de compras">
+                </button>
+                <button class="header-icon cart-toggle" type="button" aria-label="Abrir carrinho" aria-expanded="false" aria-controls="cart-panel">
                     <img src="./img/svg carrinho.svg" alt="" class="cart-image" width="24" height="24">
-                </a>
+                    <span class="cart-count" aria-live="polite" hidden>0</span>
+                </button>
             </div>
+            <section class="cart-panel" id="cart-panel" aria-labelledby="cart-title" hidden>
+                <h2 id="cart-title">Seu carrinho</h2>
+                <p class="cart-status" aria-live="polite">Seu carrinho está vazio.</p>
+                <ul class="cart-items"></ul>
+                <div class="cart-summary" hidden>
+                    <p>Total <strong class="cart-total-value"></strong></p>
+                    <p class="checkout-note">Checkout demonstrativo; nenhum pagamento será processado.</p>
+                    <button class="checkout-button" type="button">Finalizar compra</button>
+                    <button class="cart-clear" type="button">Esvaziar carrinho</button>
+                </div>
+                <p class="checkout-status" role="status" aria-live="polite" hidden></p>
+            </section>
         </header>
+
+        <section class="holiday-banner" aria-labelledby="holiday-title">
+            <div class="holiday-copy">
+                <p class="holiday-eyebrow">COLEÇÃO DE FIM DE ANO</p>
+                <span class="holiday-badge"><span aria-hidden="true">&#10022;</span> Feliz Natal</span>
+                <h1 id="holiday-title">Celebre cada momento com estilo</h1>
+                <p>Inspire-se para presentear no Natal e brindar a chegada do Ano Novo.</p>
+            </div>
+            <a class="holiday-link" href="#novidades">Descobrir novidades <span aria-hidden="true">&rarr;</span></a>
+        </section>
 
         <section class="carousel" aria-label="Carrossel de imagens">
             <button class="carousel-button carousel-button--previous" type="button" aria-label="Imagem anterior">
@@ -50,43 +98,43 @@
         </section>
 
         <section class="new-week" id="novidades" aria-labelledby="new-week-title">
-            <h2 id="new-week-title">Novidades da semana</h2>
-            <p class="new-week-intro">Peças essenciais para renovar seu guarda-roupa.</p>
+            <h2 id="new-week-title">Presentes para celebrar</h2>
+            <p class="new-week-intro">Escolhas especiais para presentear no Natal e comemorar o Ano Novo.</p>
             <div class="product-grid">
-                <article class="product-card">
+                <article class="product-card" data-product-id="camiseta-basica">
                     <img src="./img/Gemini_Generated_Image_w8doqpw8doqpw8do(1).png" alt="Camiseta básica branca">
                     <div class="product-info">
                         <h3>Camiseta básica</h3>
                         <p>V-Neck T-Shirt</p>
                         <p class="product-price">R$ 79,90</p>
-                        <button class="comprar">ADICIONAR AO CARRINHO</button>
+                        <button class="comprar" type="button">ADICIONAR AO CARRINHO</button>
                     </div>
                 </article>
-                <article class="product-card">
+                <article class="product-card" data-product-id="camiseta-floral">
                     <img src="./img/Gemini_Generated_Image_w8doqpw8doqpw8do(2).png" alt="Camiseta clara com estampa floral">
                     <div class="product-info">
                         <h3>Camiseta floral</h3>
                         <p>Estampa exclusiva</p>
                         <p class="product-price">R$ 89,90</p>
-                        <button class="comprar">ADICIONAR AO CARRINHO</button>
+                        <button class="comprar" type="button">ADICIONAR AO CARRINHO</button>
                     </div>
                 </article>
-                <article class="product-card">
+                <article class="product-card" data-product-id="camiseta-ilustrada">
                     <img src="./img/Gemini_Generated_Image_w8doqpw8doqpw8do(3).png" alt="Camiseta clara com estampa ilustrada">
                     <div class="product-info">
                         <h3>Camiseta ilustrada</h3>
                         <p>Algodão confortável</p>
                         <p class="product-price">R$ 99,90</p>
-                        <button class="comprar">ADICIONAR AO CARRINHO</button>
+                        <button class="comprar" type="button">ADICIONAR AO CARRINHO</button>
                     </div>
                 </article>
-                <article class="product-card">
+                <article class="product-card" data-product-id="camisa-estampada">
                     <img src="./img/Gemini_Generated_Image_w8doqpw8doqpw8do.png" alt="Camisa clara com estampa verde">
                     <div class="product-info">
                         <h3>Camisa estampada</h3>
                         <p>Estampa orgânica</p>
                         <p class="product-price">R$ 109,90</p>
-                        <button class="comprar">ADICIONAR AO CARRINHO</button>
+                        <button class="comprar" type="button">ADICIONAR AO CARRINHO</button>
                     </div>
                 </article>
             </div>
@@ -153,6 +201,13 @@
                         <span class="marca-arrow" aria-hidden="true">&rarr;</span>
                     </span>
                 </a>
+                <!-- <a href="#" class="marca-card">
+                    <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Camiseta branca">
+                    <span class="marca-info">
+                        <span><strong>Urban Style</strong><small>Camisetas</small></span>
+                        <span class="marca-arrow" aria-hidden="true">&rarr;</span>
+                    </span>
+                </a> -->
             </div>
         </section>
 
